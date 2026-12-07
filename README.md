@@ -87,6 +87,9 @@ rgrc df -h
 echo 'eval "$(rgrc --aliases)"' >> ~/.bashrc
 source ~/.bashrc
 
+# To make rgrc work when executing commands with sudo
+alias sudo='sudo ' >> ~/.bashrc
+
 # Then use commands directly
 ping -c 4 google.com  # automatically colorized
 docker ps             # automatically colorized
