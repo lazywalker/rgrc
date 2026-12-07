@@ -171,21 +171,15 @@ pub fn get_completion_script(shell: &str) -> Option<&'static str> {
     match shell {
         "bash" => Some(
             r#"_rgrc_completions() {
-    local cur prev
-    COMPREPLY=()
-    cur="${COMP_WORDS[COMP_CWORD]}"
+    local cur="${COMP_WORDS[COMP_CWORD]}"
+    local args="-c --color --colour --completions --aliases --all-aliases --except --help --version"
 
-    if [[ ${COMP_CWORD} -gt 0 && ${COMP_WORDS[COMP_CWORD-1]} == "--completions" ]]; then
+    if [[ ${COMP_WORDS[COMP_CWORD-1]} == "--completions" ]]; then
         COMPREPLY=( $(compgen -W "bash zsh fish ash" -- "$cur") )
         return 0
     fi
-
-    if [[ ${cur} == --* ]]; then
-        return 0
-    fi
-
     # Complete commands and files
-    COMPREPLY=( $(compgen -c -f -- "$cur") )
+    COMPREPLY=( $(compgen -c -f -W "$args" -- "$cur") )
 }
 
 complete -F _rgrc_completions rgrc
